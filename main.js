@@ -1,89 +1,45 @@
 // Clase abstracta Figura
 class Figura {
+  area = 0;
+  perimetro = 0;
   constructor() {
     if (this.constructor === Figura) {
-      throw new Error("No se puede instanciar la clase abstracta Figura");
+      //throw new Error("No se puede instanciar la clase abstracta Figura");
     }
   }
   getArea() {
-    throw new Error("Método abstracto");
+    return "El área es: " + this.area;
   }
   getPerimetro() {
-    throw new Error("Método abstracto");
+    return "El perímetro es: " + this.perimetro;
   }
   mostrarTipo() {
-    throw new Error("Método abstracto");
+    return "Figura";
   }
 }
 
-// Rectangulo
+//let figura = new Figura();
+//console.log(figura.getArea());
+//console.log(figura.getPerimetro());
+
 class Rectangulo extends Figura {
-  constructor(base, altura) {
+  constructor(b, h) {
     super();
-    this.base = base;
-    this.altura = altura;
-  }
-  getArea() {
-    return this.base * this.altura;
-  }
-  getPerimetro() {
-    return 2 * (this.base + this.altura);
-  }
-  mostrarTipo() {
-    return "Rectángulo";
-  }
-}
-
-// Triangulo (triángulo genérico, lados a, b, c y altura relativa a base a)
-class Triangulo extends Figura {
-  constructor(a, b, c, altura) {
-    super();
-    this.a = a;
     this.b = b;
-    this.c = c;
-    this.altura = altura; // altura relativa a la base a
+    this.h = h;
   }
+
   getArea() {
-    return (this.a * this.altura) / 2;
+    this.area = this.b * this.h;
+    return "El área es: " + this.area;
   }
+
   getPerimetro() {
-    return this.a + this.b + this.c;
-  }
-  mostrarTipo() {
-    return "Triángulo";
+    this.perimetro = 2 * (this.b + this.h);
+    return "El perímetro es: " + this.perimetro;
   }
 }
 
-// Circulo
-class Circulo extends Figura {
-  constructor(radio) {
-    super();
-    this.radio = radio;
-  }
-  getArea() {
-    return Math.PI * this.radio * this.radio;
-  }
-  getPerimetro() {
-    return 2 * Math.PI * this.radio;
-  }
-  mostrarTipo() {
-    return "Círculo";
-  }
-}
-
-// Crear instancias
-const figuras = [
-  new Rectangulo(4, 6),
-  new Triangulo(3, 4, 5, 2.5),
-  new Circulo(3),
-  new Rectangulo(2, 8),
-  new Circulo(1.5),
-];
-
-// Recorrer y mostrar información
-figuras.forEach((figura) => {
-  console.log("Tipo:", figura.mostrarTipo());
-  console.log("Área:", figura.getArea());
-  console.log("Perímetro:", figura.getPerimetro());
-  console.log("----------------------");
-});
+let r = new Rectangulo(2, 4);
+console.log(r.getArea());
+console.log(r.getPerimetro());
